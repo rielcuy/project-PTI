@@ -15,29 +15,23 @@
                 <thead class="table-dark">
                     <tr>
                         <th width="60">No</th>
-                        <th>Nama</th>
-                        <th>Brand</th>
-                        <th>Kategori</th>
-                        <th>Ukuran</th>
-                        <th>Harga</th>
-                        <th>Stok</th>
+                        <th>Nama Kategori</th>
+                        <th>Deskripsi</th>
                         <th width="180" class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($shoes as $shoe)
+                    @forelse ($shoes as $index => $shoes)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td class="fw-semibold">{{ $shoe->name }}</td>
-                            <td>{{ $shoe->brand }}</td>
-                            <td>{{ $shoe->category->name ?? '-' }}</td>
-                            <td>{{ $shoe->size }}</td>
-                            <td>Rp {{ number_format($shoe->price, 0, ',', '.') }}</td>
-                            <td>{{ $shoe->stock }}</td>
+                            <td>{{ $index + 1 }}</td>
+                            <td class="fw-semibold">{{ $shoes->name }}</td>
+                            <td>{{ $shoes->description ?? '-' }}</td>
                             <td class="text-center">
-                                <a href="{{ route('shoes.edit', $shoe) }}" class="btn btn-sm btn-warning">Edit</a>
-                                <form action="{{ route('shoes.destroy', $shoe) }}" method="POST" class="d-inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                <a href="{{ route('shoes.edit', $shoes) }}" class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+                                <form action="{{ route('shoes.destroy', $shoes) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('Yakin ingin menghapus sepatu ini?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
@@ -46,8 +40,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-muted py-4">
-                                Belum ada data sepatu.
+                            <td colspan="4" class="text-center text-muted py-4">
+                                Belum ada data kategori sepatu.
                             </td>
                         </tr>
                     @endforelse

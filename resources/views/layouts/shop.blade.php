@@ -10,9 +10,23 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" href="{{ route('shop.index') }}">Toko Sepatu</a>
-        <div class="navbar-nav">
+        <div class="navbar-nav me-auto">
             <a class="nav-link {{ request()->routeIs('shop.index', 'shop.create') ? 'active' : '' }}" href="{{ route('shop.index') }}">Katalog</a>
-            <a class="nav-link {{ request()->routeIs('shop.track') ? 'active' : '' }}" href="{{ route('shop.track') }}">Lacak Pesanan</a>
+            @auth('customer')
+                <a class="nav-link {{ request()->routeIs('shop.orders') ? 'active' : '' }}" href="{{ route('shop.orders') }}">Pesanan Saya</a>
+            @endauth
+        </div>
+        <div class="navbar-nav align-items-center">
+            @auth('customer')
+                <span class="navbar-text me-3">{{ auth('customer')->user()->name }}</span>
+                <form action="{{ route('shop.logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button class="btn btn-sm btn-outline-light">Keluar</button>
+                </form>
+            @else
+                <a class="nav-link {{ request()->routeIs('shop.login') ? 'active' : '' }}" href="{{ route('shop.login') }}">Masuk</a>
+                <a class="btn btn-sm btn-light ms-2" href="{{ route('shop.register') }}">Daftar</a>
+            @endauth
         </div>
     </div>
 </nav>

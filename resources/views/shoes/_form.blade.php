@@ -67,6 +67,43 @@
         @enderror
     </div>
 
+    <div class="mb-3">
+        <label class="form-label">Foto Sepatu
+            <small class="text-muted">(boleh lebih dari 1, maks. 5 foto, 2 MB per foto)</small>
+        </label>
+
+        @isset($shoe)
+            @if ($shoe->photos->isNotEmpty())
+                <div class="row g-2 mb-2">
+                    @foreach ($shoe->photos as $photo)
+                        <div class="col-4 col-md-3">
+                            <div class="border rounded p-1 text-center">
+                                <img src="{{ $photo->url }}" alt="Foto {{ $shoe->name }}" class="img-fluid rounded mb-1"
+                                     style="height: 90px; width: 100%; object-fit: cover;">
+                                <div class="form-check d-inline-block">
+                                    <input class="form-check-input" type="checkbox" name="delete_photos[]"
+                                           value="{{ $photo->id }}" id="del-{{ $photo->id }}">
+                                    <label class="form-check-label small text-danger" for="del-{{ $photo->id }}">Hapus</label>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        @endisset
+
+        <input type="file" name="photos[]" multiple accept="image/png,image/jpeg,image/webp"
+               class="form-control @error('photos') is-invalid @enderror @error('photos.*') is-invalid @enderror">
+        @error('photos')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+        @foreach ($errors->get('photos.*') as $messages)
+            @foreach ($messages as $message)
+                <div class="invalid-feedback d-block">{{ $message }}</div>
+            @endforeach
+        @endforeach
+    </div>
+
 <div class="d-flex gap-2">
     <button type="submit" class="btn btn-dark">Simpan</button>
     <a href="{{ route('shoes.index') }}" class="btn btn-secondary">Batal</a>

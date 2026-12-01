@@ -26,6 +26,13 @@
     @forelse ($shoes as $shoe)
         <div class="col-sm-6 col-lg-4">
             <div class="card shadow-sm h-100">
+                @if ($shoe->photos->isNotEmpty())
+                    <img src="{{ $shoe->photos->first()->url }}" alt="{{ $shoe->name }}" class="card-img-top"
+                         style="height: 200px; object-fit: cover;">
+                @else
+                    <div class="bg-secondary-subtle text-muted d-flex align-items-center justify-content-center"
+                         style="height: 200px;">Tidak ada foto</div>
+                @endif
                 <div class="card-body d-flex flex-column">
                     <span class="badge text-bg-secondary align-self-start mb-2">{{ $shoe->category->name ?? '-' }}</span>
                     <h5 class="card-title fw-semibold mb-0">{{ $shoe->name }}</h5>
