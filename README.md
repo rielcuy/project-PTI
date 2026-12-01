@@ -3,7 +3,7 @@
 Aplikasi web berbasis Laravel untuk mengelola kategori sepatu, data produk sepatu, data pelanggan, dan pencatatan pesanan toko.
 
 ## Anggota Kelompok
-- **Ariel** — Setup Laravel & GitHub, Layout Bootstrap 5, Authentication, CRUD Kategori Sepatu, Setup Docker & Deployment, Dokumentasi
+- **Ariel** — Setup Laravel & GitHub, Layout Bootstrap 5, Authentication, CRUD Kategori Sepatu, Dokumentasi
 - **Zulfa** — Migration & Relasi Eloquent (Sepatu, Pelanggan, Pesanan), CRUD Produk Sepatu, Pelanggan, & Pesanan, Validasi & Seeder
 
 ## Fitur Utama
